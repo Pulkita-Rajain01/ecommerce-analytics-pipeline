@@ -9,9 +9,8 @@
           "database": "olist_db"
         }
       },
-      "options": {
-        "mode": "Import"
-      }
+      "options": {},
+      "mode": "Import"
     }
   ]
 }
