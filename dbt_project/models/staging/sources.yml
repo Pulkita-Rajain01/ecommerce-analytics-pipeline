@@ -1,0 +1,23 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: "Raw Olist e-commerce data loaded from CSV files"
+    tables:
+      - name: raw_orders
+        description: "One row per order"
+      - name: raw_customers
+        description: "Customer records (one per order, not unique customers)"
+      - name: raw_order_items
+        description: "Line items within each order"
+      - name: raw_order_payments
+        description: "Payment records per order"
+      - name: raw_order_reviews
+        description: "Customer review scores and comments"
+      - name: raw_products
+        description: "Product catalogue"
+      - name: raw_sellers
+        description: "Seller details"
+      - name: raw_product_category_translation
+        description: "Portuguese → English category name mapping"

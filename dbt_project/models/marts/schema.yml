@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: fct_revenue
+    description: "Revenue facts per delivered order. Grain: one row per order."
+    columns:
+      - name: order_id
+        description: "Unique order identifier"
+        tests:
+          - unique
+          - not_null
+      - name: total_revenue
+        description: "Product revenue + freight"
+        tests:
+          - not_null
+
+  - name: dim_customers
+    description: "One row per unique customer with lifetime metrics."
+    columns:
+      - name: customer_unique_id
+        description: "Unique customer identifier (deduplicated)"
+        tests:
+          - unique
+          - not_null
+      - name: customer_segment
+        description: "one-time / repeat / loyal"
+        tests:
+          - accepted_values:
+              values: ['one-time', 'repeat', 'loyal']
+
+  - name: fct_seller_performance
+    description: "Revenue and volume metrics per seller."
+    columns:
+      - name: seller_id
+        tests:
+          - unique
+          - not_null
